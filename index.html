@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Responsive weather application with real-time weather data, 5-day forecast, and city search">
+    <meta name="keywords" content="weather, forecast, temperature, climate, OpenWeatherMap">
+    <meta name="author" content="Weather App">
+    <title>Weather App - Real-time Weather & Forecast</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">🌤️ Weather App</h1>
+                <div class="header-controls">
+                    <button id="unit-toggle" class="btn btn-secondary">°C/°F</button>
+                    <button id="location-btn" class="btn btn-primary">📍 My Location</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="city-search" 
+                        class="search-input" 
+                        placeholder="Search for a city..."
+                        autocomplete="off"
+                    >
+                    <button id="search-btn" class="search-btn">🔍</button>
+                </div>
+                
+                <!-- Search Suggestions -->
+                <div id="search-suggestions" class="search-suggestions hidden">
+                    <ul class="suggestions-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather Display -->
+        <main id="weather-display" class="weather-display hidden">
+            <!-- Current Weather -->
+            <section class="current-weather">
+                <div class="weather-header">
+                    <div class="location-info">
+                        <h2 id="city-name" class="city-name">City Name</h2>
+                        <p id="last-updated" class="last-updated">Last updated: --</p>
+                    </div>
+                    <div class="weather-main">
+                        <div id="weather-icon" class="weather-icon">☀️</div>
+                        <div class="temperature-info">
+                            <span id="temperature" class="temperature">--°</span>
+                            <span id="feels-like" class="feels-like">Feels like: --°</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">☁️ Conditions:</span>
+                        <span id="conditions" class="detail-value">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">💧 Humidity:</span>
+                        <span id="humidity" class="detail-value">--%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">💨 Wind:</span>
+                        <span id="wind" class="detail-value">-- km/h</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">📊 Pressure:</span>
+                        <span id="pressure" class="detail-value">-- hPa</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-Day Forecast -->
+            <section class="forecast-section">
+                <h3 class="forecast-title">5-Day Forecast</h3>
+                <div id="forecast-container" class="forecast-container">
+                    <!-- Forecast items will be dynamically added -->
+                </div>
+            </section>
+
+            <!-- Favorites Section -->
+            <section class="favorites-section">
+                <div class="favorites-header">
+                    <h3 class="favorites-title">⭐ Favorite Cities</h3>
+                    <button id="add-favorite" class="btn btn-secondary">Add Current city</button>
+                </div>
+                <div id="favorites-list" class="favorites-list">
+                    <!-- Favorite cities will be dynamically added -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-message hidden">
+            <div class="error-content">
+                <h3 class="error-title">❌ Error</h3>
+                <p id="error-text" class="error-text">Unable to fetch weather data</p>
+                <button id="retry-btn" class="btn btn-primary">Retry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/config.js"></script>
+    <script src="js/weatherService.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
